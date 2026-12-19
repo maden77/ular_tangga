@@ -1,0 +1,16 @@
+# Hasil kompilasi
+out/
+*.class
+sources.txt
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# File sistem
+.DS_Store
+Thumbs.db
