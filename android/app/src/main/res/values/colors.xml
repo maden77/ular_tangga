@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet kartun "Ular Tangga" (mengikuti foto papan: merah, biru, kuning, hijau, oranye) -->
+    <color name="brand_red">#E5564B</color>
+    <color name="brand_red_dark">#B8422F</color>
+    <color name="brand_blue">#5FA8D3</color>
+    <color name="brand_yellow">#F2C14E</color>
+    <color name="brand_green">#6FBF73</color>
+    <color name="brand_orange">#F08A3C</color>
+
+    <!-- Latar & papan -->
+    <color name="paper_bg">#FFF6E3</color>
+    <color name="paper_bg_top">#FFFBEE</color>
+    <color name="board_paper">#FFFDF4</color>
+    <color name="board_frame">#4A3423</color>
+    <color name="grid_line">#D9B98C</color>
+    <color name="ink">#33261A</color>
+    <color name="ink_soft">#7A6248</color>
+
+    <!-- Warna sel papan -->
+    <color name="cell_white">#FFFFFF</color>
+    <color name="cell_blue">#A9D6EC</color>
+    <color name="cell_yellow">#F7D774</color>
+    <color name="cell_red">#F49B8F</color>
+    <color name="cell_green">#A8D8A2</color>
+
+    <!-- Token pemain -->
+    <color name="player_1">#E53935</color>
+    <color name="player_2">#1E88E5</color>
+    <color name="player_3">#43A047</color>
+    <color name="player_4">#FB8C00</color>
+
+    <!-- Tombol -->
+    <color name="btn_primary_start">#F2703B</color>
+    <color name="btn_primary_end">#E5564B</color>
+    <color name="btn_disabled">#C9B8A6</color>
+    <color name="field_stroke">#D8C3A0</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#EAD9B4</color>
+</resources>

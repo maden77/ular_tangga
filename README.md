@@ -25,7 +25,13 @@ src/main/kotlin/ular/
     ├── ConsoleGame.kt          # UI console (fat jar)
     └── AsciiBoard.kt           # papan ASCII
 src/test/kotlin/ular/test/AutomatedTest.kt
-android/app/src/main/kotlin/ular/android/MainActivity.kt   # UI APK (memakai engine sama)
+android/app/src/main/kotlin/ular/android/
+├── MainActivity.kt              # layar APK (memakai engine sama)
+└── view/
+    ├── BoardView.kt              # papan kartun 10x10 digambar di Canvas (sel warna, ular, tangga, token)
+    └── DiceView.kt               # dadu bergambar pip 1–6
+android/app/src/main/res/mipmap-*   # ikon launcher: ular hijau + tangga di latar kuning
+tools/make_launcher_icons.py        # generator PNG ikon untuk Android 7 (API 24–25)
 ```
 
 ## Persyaratan
@@ -87,9 +93,17 @@ atau salin file APK ke HP dan buka (izinkan instalasi dari sumber tidak dikenal)
 Cara main di HP:
 
 1. Buka aplikasi → pilih jumlah pemain (2/3/4) dan isi nama → **Mulai Main**.
-2. Papan 10×10 tampil; tombol **ROLL DADU** aktif pada pemain yang sedang giliran.
-3. Ketik pesan di kotak chat lalu **Kirim**; riwayat chat tampil di layar.
-4. Pemain pertama tepat di kotak 100 menang (muncul dialog pemenang).
+2. Papan 10×10 berwarna tampil: ular kartun bergelombang dan tangga kayu tergambar langsung di papan; token lingkaran warna (merah, biru, hijau, oranye) menandai posisi tiap pemain.
+3. Tekan **ROLL DADU**; dadu putih bergambar pip 1–6 muncul di samping banner giliran. Tombol aktif saat permainan berjalan.
+4. Ketik pesan di kotak chat lalu **Kirim**; riwayat chat tampil di kartu chat.
+5. Pemain pertama tepat di kotak 100 menang (muncul dialog pemenang).
+
+Tampilan & ikon:
+
+- Papan digambar sendiri dengan `Canvas` (`BoardView`): sel pastel selang-seling, 10 ular warna dengan kepala bermata + lidah, 9 tangga kayu dua rel + anak tangga, dan token bernomor.
+- Dadu `DiceView` menggambar pip hitam sesuai nilai dadu terakhir (0 = belum dikocok).
+- Ikon launcher: adaptif Android 8+ (`mipmap-anydpi-v26`, vektor ular + tangga di latar kuning) dan PNG fallback untuk Android 7 (API 24–25) di `mipmap-mdpi` … `mipmap-xxxhdpi`. Ubah desain lalu jalankan `python3 tools/make_launcher_icons.py` untuk regenerasi PNG.
+- Tetap **tanpa dependensi UI eksternal**: hanya framework Android + Kotlin stdlib.
 
 Spesifikasi APK: minSdk 24 (Android 7.0+), targetSdk 34, applicationId `com.maden77.ulartangga`, **tanpa izin INTERNET** (murni lokal).
 

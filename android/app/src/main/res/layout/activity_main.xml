@@ -1,142 +1,265 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="8dp">
+    android:background="@drawable/bg_app_paper"
+    android:fillViewport="true"
+    android:scrollbars="vertical">
 
-    <!-- Panel pengaturan sebelum main -->
     <LinearLayout
-        android:id="@+id/panelSetup"
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:padding="12dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="ULAR TANGGA - KOTLIN LOKAL"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:gravity="center"
-            android:paddingBottom="10dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Jumlah pemain (2-4, satu HP bergantian):"
-            android:paddingBottom="2dp" />
-
-        <Spinner
-            android:id="@+id/spCount"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Nama pemain:"
-            android:paddingTop="6dp"
-            android:paddingBottom="2dp" />
-
+        <!-- ================= Panel pengaturan sebelum main ================= -->
         <LinearLayout
-            android:id="@+id/namesContainer"
+            android:id="@+id/panelSetup"
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <EditText android:id="@+id/etName1" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pemain 1" android:singleLine="true" />
-            <EditText android:id="@+id/etName2" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pemain 2" android:singleLine="true" />
-            <EditText android:id="@+id/etName3" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pemain 3" android:singleLine="true" />
-            <EditText android:id="@+id/etName4" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pemain 4" android:singleLine="true" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btnStart"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Mulai Main" />
-    </LinearLayout>
-
-    <!-- Panel permainan -->
-    <LinearLayout
-        android:id="@+id/panelGame"
-        android:orientation="vertical"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone">
-
-        <TextView
-            android:id="@+id/tvTurn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Permainan..."
-            android:textStyle="bold"
-            android:gravity="center"
-            android:paddingBottom="4dp" />
-
-        <GridLayout
-            android:id="@+id/boardGrid"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="10"
-            android:background="#CCCCCC"
-            android:padding="2dp" />
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="140dp"
-            android:paddingTop="6dp">
-
-            <TextView
-                android:id="@+id/tvChat"
+            <LinearLayout
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="12sp"
-                android:lineSpacingExtra="2dp" />
-        </ScrollView>
+                android:paddingTop="6dp"
+                android:paddingBottom="10dp">
 
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="4dp">
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_marginEnd="14dp"
+                    android:src="@drawable/ic_launcher"
+                    android:contentDescription="@string/app_name" />
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/game_title"
+                        android:textColor="@color/brand_red"
+                        android:textStyle="bold"
+                        android:textSize="26sp"
+                        android:letterSpacing="0.02" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/game_subtitle"
+                        android:textColor="@color/ink_soft"
+                        android:textSize="12sp"
+                        android:paddingTop="2dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_count"
+                android:textStyle="bold"
+                android:paddingBottom="4dp" />
+
+            <Spinner
+                android:id="@+id/spCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input_field"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_names"
+                android:textStyle="bold"
+                android:paddingTop="10dp"
+                android:paddingBottom="4dp" />
 
             <EditText
-                android:id="@+id/etChat"
-                android:layout_width="0dp"
+                android:id="@+id/etName1"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Ketik chat untuk semua pemain..."
-                android:singleLine="true" />
+                android:hint="Pemain 1"
+                android:singleLine="true"
+                android:inputType="textPersonName"
+                android:background="@drawable/bg_input_field"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/etName2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Pemain 2"
+                android:singleLine="true"
+                android:inputType="textPersonName"
+                android:background="@drawable/bg_input_field"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/etName3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Pemain 3"
+                android:singleLine="true"
+                android:inputType="textPersonName"
+                android:background="@drawable/bg_input_field"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/etName4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Pemain 4"
+                android:singleLine="true"
+                android:inputType="textPersonName"
+                android:background="@drawable/bg_input_field"
+                android:layout_marginBottom="6dp" />
 
             <Button
-                android:id="@+id/btnSend"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Kirim" />
+                android:id="@+id/btnStart"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_start"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:background="@drawable/bg_button_primary" />
         </LinearLayout>
 
+        <!-- ================= Panel permainan ================= -->
         <LinearLayout
-            android:orientation="horizontal"
+            android:id="@+id/panelGame"
+            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:visibility="gone">
 
-            <Button
-                android:id="@+id/btnRoll"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="ROLL DADU"
-                android:enabled="false" />
+            <LinearLayout
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-            <Button
-                android:id="@+id/btnQuit"
-                android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvTurn"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/turn_default"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:padding="10dp"
+                    android:background="@drawable/bg_chip" />
+
+                <ular.android.view.DiceView
+                    android:id="@+id/diceView"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Keluar" />
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/legendContainer"
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </HorizontalScrollView>
+
+            <ular.android.view.BoardView
+                android:id="@+id/boardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:padding="6dp"
+                android:background="@drawable/bg_board_frame" />
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:padding="8dp"
+                android:layout_marginTop="8dp">
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="96dp">
+
+                    <TextView
+                        android:id="@+id/tvChat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="12sp"
+                        android:lineSpacingExtra="2dp" />
+                </ScrollView>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="6dp">
+
+                    <EditText
+                        android:id="@+id/etChat"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_chat"
+                        android:singleLine="true"
+                        android:inputType="textCapSentences"
+                        android:background="@drawable/bg_input_field" />
+
+                    <Button
+                        android:id="@+id/btnSend"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/btn_send"
+                        android:background="@drawable/bg_button_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <Button
+                    android:id="@+id/btnRoll"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="48dp"
+                    android:text="@string/btn_roll"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:enabled="false"
+                    android:background="@drawable/bg_button_primary" />
+
+                <Button
+                    android:id="@+id/btnQuit"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/btn_quit"
+                    android:background="@drawable/bg_button_secondary" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+</ScrollView>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Ular hijau bergelombang -->
+    <path
+        android:strokeColor="#5FA35C"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M30,80 C41,71 28,63 38,55 C47,48 36,41 45,33" />
+    <!-- Kepala ular -->
+    <path
+        android:fillColor="#6FBF73"
+        android:pathData="M39.5,28.5 a8.5,8.5 0 1 0 17,0 a8.5,8.5 0 1 0 -17,0 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M43.2,26.2 a2.3,2.3 0 1 0 4.6,0 a2.3,2.3 0 1 0 -4.6,0 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M50.4,26.2 a2.3,2.3 0 1 0 4.6,0 a2.3,2.3 0 1 0 -4.6,0 z" />
+    <path android:fillColor="#33261A" android:pathData="M44.3,26.2 a1.15,1.15 0 1 0 2.3,0 a1.15,1.15 0 1 0 -2.3,0 z" />
+    <path android:fillColor="#33261A" android:pathData="M51.5,26.2 a1.15,1.15 0 1 0 2.3,0 a1.15,1.15 0 1 0 -2.3,0 z" />
+    <!-- Lidah merah -->
+    <path
+        android:strokeColor="#E5564B"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M57,30 L63,28.5 M57,31.5 L63,33" />
+
+    <!-- Tangga kayu -->
+    <path android:strokeColor="#8D5A2B" android:strokeWidth="3.4" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M63,82 L79,36" />
+    <path android:strokeColor="#8D5A2B" android:strokeWidth="3.4" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M69,84 L85,38" />
+    <path android:strokeColor="#C6925E" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M65.2,76.5 L71.4,78.6" />
+    <path android:strokeColor="#C6925E" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M67.2,70.9 L73.4,73.0" />
+    <path android:strokeColor="#C6925E" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M69.2,65.3 L75.4,67.4" />
+    <path android:strokeColor="#C6925E" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M71.2,59.7 L77.4,61.8" />
+    <path android:strokeColor="#C6925E" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M73.2,54.1 L79.4,56.2" />
+    <path android:strokeColor="#C6925E" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M75.2,48.5 L81.4,50.6" />
+
+</vector>

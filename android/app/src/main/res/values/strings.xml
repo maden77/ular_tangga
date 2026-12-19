@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Ular Tangga</string>
+    <string name="game_title">ULAR TANGGA</string>
+    <string name="game_subtitle">Kotlin lokal · 2–4 pemain · tanpa internet</string>
+    <string name="label_count">Jumlah pemain (satu HP bergantian):</string>
+    <string name="label_names">Nama pemain:</string>
+    <string name="btn_start">Mulai Main</string>
+    <string name="btn_roll">ROLL DADU</string>
+    <string name="btn_send">Kirim</string>
+    <string name="btn_quit">Keluar</string>
+    <string name="hint_chat">Ketik chat untuk semua pemain…</string>
+    <string name="turn_default">Giliran…</string>
+    <string name="winner_title">Pemenang!</string>
+    <string name="winner_message">%s mencapai kotak 100 dan menang!</string>
 </resources>

@@ -2,6 +2,7 @@ package ular.android
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -9,16 +10,19 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
-import android.widget.GridLayout
+import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
-import ular.common.Board
+import ular.android.view.BoardView
+import ular.android.view.DiceView
 import ular.engine.GameEngine
 
 /**
  * APK Ular Tangga versi Kotlin, TANPA SERVER: satu HP dipakai bergantian
- * (hot-seat) oleh 2-4 pemain. Ada papan, dadu, dan chat lokal yang
- * ditampilkan bersama. Mesin game berasal dari src/main/kotlin/ular/engine.
+ * (hot-seat) oleh 2-4 pemain. Tampilan kartun mengikuti papan fisik:
+ * papan 10x10 berwarna, ular & tangga digambar di kanvas, token pemain
+ * berwarna, dan dadu bergambar pip. Mesin game berasal dari
+ * src/main/kotlin/ular/engine (berbagi dengan versi console).
  */
 class MainActivity : Activity() {
 
@@ -27,20 +31,21 @@ class MainActivity : Activity() {
     private lateinit var panelSetup: View
     private lateinit var panelGame: View
     private lateinit var tvTurn: TextView
-    private lateinit var boardGrid: GridLayout
+    private lateinit var boardView: BoardView
+    private lateinit var diceView: DiceView
+    private lateinit var legendContainer: LinearLayout
     private lateinit var tvChat: TextView
     private lateinit var etChat: EditText
     private lateinit var btnRoll: Button
 
-    private val boardCells = arrayOfNulls<TextView>(101)
-    private val engine = GameEngine(Board())
+    private val engine = GameEngine()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         bindViews()
+        boardView.engine = engine
         setupSpinner()
-        buildBoard()
 
         findViewById<Button>(R.id.btnStart).setOnClickListener { startGame() }
         findViewById<Button>(R.id.btnSend).setOnClickListener { sendChat() }
@@ -53,7 +58,9 @@ class MainActivity : Activity() {
         panelSetup = findViewById(R.id.panelSetup)
         panelGame = findViewById(R.id.panelGame)
         tvTurn = findViewById(R.id.tvTurn)
-        boardGrid = findViewById(R.id.boardGrid)
+        boardView = findViewById(R.id.boardView)
+        diceView = findViewById(R.id.diceView)
+        legendContainer = findViewById(R.id.legendContainer)
         tvChat = findViewById(R.id.tvChat)
         etChat = findViewById(R.id.etChat)
         btnRoll = findViewById(R.id.btnRoll)
@@ -94,87 +101,27 @@ class MainActivity : Activity() {
         engine.setup(names)
         panelSetup.visibility = View.GONE
         panelGame.visibility = View.VISIBLE
-        renderAll()
+        diceView.value = 0
+        renderChat()
+        buildLegend()
+        boardView.invalidate()
         appendLine("[sistem] Permainan dimulai: ${names.joinToString(", ")}")
         updateBanner()
-    }
-
-    private fun buildBoard() {
-        boardGrid.removeAllViews()
-        for (r in 0 until 10) {
-            val low = (9 - r) * 10 + 1
-            val high = (9 - r) * 10 + 10
-            for (c in 0 until 10) {
-                val num = if (r % 2 == 0) high - c else low + c
-                val tv = TextView(this)
-                tv.gravity = Gravity.CENTER
-                tv.textSize = 9f
-                tv.setPadding(2, dip(4), 2, 4)
-                tv.setBackgroundColor(when {
-                    engine.board.hasSnake(num) -> 0xFFFFCDD2.toInt()
-                    engine.board.hasLadder(num) -> 0xFFC8E6C9.toInt()
-                    else -> 0xFFFFFFFF.toInt()
-                })
-                val lp = GridLayout.LayoutParams()
-                lp.columnSpec = GridLayout.spec(c, 1f)
-                lp.rowSpec = GridLayout.spec(r, 1f)
-                lp.width = 0
-                lp.height = dip(30)
-                tv.layoutParams = lp
-                tv.text = num.toString()
-                boardGrid.addView(tv)
-                boardCells[num] = tv
-            }
-        }
-    }
-
-    private fun dip(v: Int): Int = (v * resources.displayMetrics.density).toInt()
-
-    private fun renderAll() {
-        renderBoard()
-        renderChat()
-    }
-
-    private fun renderBoard() {
-        for (num in 1..100) {
-            val b = StringBuilder(num.toString())
-            if (engine.board.hasLadder(num)) b.append("T")
-            if (engine.board.hasSnake(num)) b.append("U")
-            engine.players.forEachIndexed { i, p -> if (p.position == num) b.append(i + 1) }
-            boardCells[num]?.text = b.toString()
-        }
-    }
-
-    private fun renderChat() {
-        val sb = StringBuilder()
-        engine.chatLog.forEach { sb.append("${it.time} [${it.author}]: ${it.text}\n") }
-        tvChat.text = sb.toString()
-    }
-
-    private fun appendLine(line: String) {
-        tvChat.append(line + "\n")
-    }
-
-    private fun updateBanner() {
-        btnRoll.isEnabled = !engine.isOver
-        tvTurn.text = if (engine.isOver) {
-            "Pemenang: ${engine.players[engine.winnerIndex].name}!"
-        } else {
-            "Giliran: ${engine.current().name}   (dadu terakhir: ${engine.lastDice})"
-        }
     }
 
     private fun roll() {
         if (engine.isOver) return
         val events = engine.roll()
         events.forEach { appendLine("• ${it.message}") }
-        renderBoard()
+        diceView.value = engine.lastDice
+        boardView.invalidate()
+        buildLegend()
         updateBanner()
         if (engine.isOver) {
             val winner = engine.players[engine.winnerIndex]
             AlertDialog.Builder(this)
-                .setTitle("Pemenang!")
-                .setMessage("${winner.name} mencapai kotak 100 dan menang!")
+                .setTitle(R.string.winner_title)
+                .setMessage(getString(R.string.winner_message, winner.name))
                 .setCancelable(false)
                 .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
                 .show()
@@ -187,5 +134,74 @@ class MainActivity : Activity() {
         engine.sendChat(engine.current().name, text)
         etChat.setText("")
         renderChat()
+    }
+
+    private fun renderChat() {
+        val sb = StringBuilder()
+        engine.chatLog.forEach { sb.append("${it.time} [${it.author}]: ${it.text}\n") }
+        tvChat.text = sb.toString()
+    }
+
+    private fun appendLine(line: String) {
+        tvChat.append(line + "\n")
+    }
+
+    private fun buildLegend() {
+        legendContainer.removeAllViews()
+        val dm = resources.displayMetrics.density
+        engine.players.forEachIndexed { i, p ->
+            val color = BoardView.PLAYER_COLORS[i % BoardView.PLAYER_COLORS.size]
+            val chip = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                background = getDrawable(R.drawable.bg_chip)
+                val padH = (10 * dm).toInt()
+                val padV = (6 * dm).toInt()
+                setPadding(padH, padV, padH, padV)
+                val lp = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                lp.marginEnd = (8 * dm).toInt()
+                layoutParams = lp
+            }
+
+            val dot = View(this)
+            val oval = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(color)
+            }
+            dot.background = oval
+            val dotSize = (14 * dm).toInt()
+            val dotLp = LinearLayout.LayoutParams(dotSize, dotSize)
+            dotLp.gravity = Gravity.CENTER_VERTICAL
+            dotLp.marginEnd = (6 * dm).toInt()
+            dot.layoutParams = dotLp
+
+            val label = TextView(this).apply {
+                text = "${i + 1}. ${p.name} · kotak ${p.position}"
+                textSize = 12f
+                setTextColor(0xFF33261A.toInt())
+            }
+
+            chip.addView(dot)
+            chip.addView(label)
+            legendContainer.addView(chip)
+        }
+    }
+
+    private fun updateBanner() {
+        btnRoll.isEnabled = !engine.isOver
+        if (engine.isOver) {
+            val winner = engine.players[engine.winnerIndex]
+            tvTurn.text = "Pemenang: ${winner.name}!"
+            tvTurn.setTextColor(
+                BoardView.PLAYER_COLORS[engine.winnerIndex % BoardView.PLAYER_COLORS.size]
+            )
+        } else {
+            val p = engine.current()
+            val color = BoardView.PLAYER_COLORS[engine.turn % BoardView.PLAYER_COLORS.size]
+            tvTurn.text = "Giliran: ${p.name}   ·   dadu ${engine.lastDice}"
+            tvTurn.setTextColor(color)
+        }
     }
 }
