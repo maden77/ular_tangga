@@ -212,6 +212,33 @@ SIMULASI LULUS: 2 pemain bermain sampai ada pemenang dan chat tersiarkan ke semu
 
 Simulasi membuktikan dua hal: alur permainan (2–4 pemain) sampai ada pemenang, dan pesan chat tersampaikan ke semua klien yang bermain.
 
+## Versi Android (APK)
+
+Folder `android/` berisi proyek Android (Java) yang memakai ulang logika server, papan, dan `ClientConnection` dari `src/main/java`. Fitur: papan 10×10 di layar, tombol **ROLL DADU** (aktif hanya saat giliran), kotak **chat**, mode **Host** (server berjalan di dalam HP) dan **Join** (klien).
+
+**Build APK** (butuh JDK 17 dan Android SDK 36):
+
+```bash
+cd android
+./gradlew assembleDebug
+```
+
+Hasil: `android/app/build/outputs/apk/debug/app-debug.apk` (APK debug sudah ditandatangani debug key sehingga bisa langsung di-install).
+
+**Pasang ke HP**:
+
+- Lewat kabel USB: `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`
+- Atau salin file APK ke HP, buka filenya, dan izinkan instalasi dari sumber tidak dikenal.
+
+**Cara main multi-HP (satu jaringan WiFi)**:
+
+1. Satu HP menekan **Buat Server (jadi Host)** — server berjalan di HP itu dan otomatis tergabung sebagai pemain pertama.
+2. HP lain mengisi **IP host** (lihat IP WiFi HP host, mis. `192.168.1.20`), port `8888`, dan nama, lalu menekan **Gabung ke Server (Pemain)**.
+3. Empat pemain otomatis mulai; untuk 2–3 pemain salah satu menekan **Mulai Main**.
+4. Ketik pesan di kotak chat lalu **Kirim**; pesan langsung tampil di semua HP pemain.
+
+Spesifikasi: minSdk 24 (Android 7.0+), targetSdk 36, applicationId `com.maden77.ulartangga`.
+
 ## Troubleshooting
 
 - **Port sudah dipakai**: ganti port, misalnya `bash scripts/run-server.sh 9000`, dan sesuaikan port di perintah klien.

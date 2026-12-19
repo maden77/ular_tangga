@@ -1,0 +1,36 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "ular.android"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.maden77.ulartangga"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Memakai ulang kode Java game (common, server, ClientConnection)
+    // dari folder src/main/java milik repositori ini.
+    sourceSets {
+        main {
+            java {
+                srcDirs += ["../../src/main/java"]
+                exclude "ular/client/SnakeLadderClient.java"
+                exclude "ular/client/AsciiBoard.java"
+            }
+        }
+    }
+}
+
+dependencies {
+}

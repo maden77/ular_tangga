@@ -14,3 +14,11 @@ sources.txt
 # File sistem
 .DS_Store
 Thumbs.db
+
+# Android: hasil build & APK biner (sumber ada di android/)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+/dist/
+*.apk
