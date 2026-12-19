@@ -239,6 +239,15 @@ Hasil: `android/app/build/outputs/apk/debug/app-debug.apk` (APK debug sudah dita
 
 Spesifikasi: minSdk 24 (Android 7.0+), targetSdk 36, applicationId `com.maden77.ulartangga`.
 
+## CI (GitHub Actions)
+
+Dua workflow di folder `.github/workflows/`:
+
+- **`android.yml`** (setara template *Android CI*): meng-build APK debug setiap push ke `main`, lalu menyimpannya sebagai artifact bernama `ular-tangga-debug-apk` (unduh di halaman Actions → run terbaru → Artifacts).
+- **`java-cli.yml`**: compile `javac` untuk versi CLI, lalu menjalankan simulasi bot 4 pemain dan 2 pemain sebagai uji otomatis.
+
+Bila memakai tombol **Configure** di tab Actions GitHub, pilih template **Android CI** untuk APK. Template *Java with Ant*, *Java with Gradle*, dan *Publish Java Package with Gradle* tidak dipakai: versi CLI memakai `javac` langsung dan bukan pustaka yang dipublikasikan ke Package Registry; *Clojure* tidak relevan.
+
 ## Troubleshooting
 
 - **Port sudah dipakai**: ganti port, misalnya `bash scripts/run-server.sh 9000`, dan sesuaikan port di perintah klien.
