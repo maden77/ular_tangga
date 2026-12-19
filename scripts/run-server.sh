@@ -3,4 +3,5 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-java -cp out ular.server.SnakeLadderServer "${1:-8888}"
+if [ -n "${JAVA_HOME:-}" ]; then JAVA="$JAVA_HOME/bin/java"; else JAVA="java"; fi
+"$JAVA" -cp out ular.server.SnakeLadderServer "${1:-8888}"

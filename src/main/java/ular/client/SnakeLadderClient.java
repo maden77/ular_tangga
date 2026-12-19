@@ -9,13 +9,14 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 /**
- * Klien konsol untuk satu pemain Ular Tangga (4 pemain per room).
+ * Klien konsol untuk satu pemain Ular Tangga (2–4 pemain per room).
  *
  * Fitur:
  *  - Menampilkan papan ASCII beserta posisi tiap pemain.
  *  - Mengikuti giliran, hasil dadu, naik tangga, turun ular.
  *  - Kolom chat: perintah "chat <pesan>" dikirim ke server dan ditampilkan
- *    ke keempat pemain (fitur obrolan antar-pemain).
+ *    ke semua pemain (fitur obrolan antar-pemain).
+ *  - Perintah "start" untuk memulai lebih awal bila minimal 2 pemain sudah siap.
  *
  * Jalankan:
  *   java -cp out ular.client.SnakeLadderClient [host] [port] [nama]
@@ -185,6 +186,9 @@ public class SnakeLadderClient {
             String[] parts = cmd.split("\\s+", 2);
             String head = parts[0].toLowerCase();
             switch (head) {
+                case "start":
+                    connection.sendStart();
+                    break;
                 case "roll":
                 case "dadu":
                 case "r":
@@ -224,8 +228,9 @@ public class SnakeLadderClient {
     private void printHelp() {
         synchronized (printLock) {
             println("Perintah:");
+            println("  start           - mulai permainan bila minimal 2 pemain sudah siap");
             println("  roll / dadu      - mengocok dadu (saat giliran Anda)");
-            println("  chat <pesan>     - mengobrol ke keempat pemain");
+            println("  chat <pesan>     - mengobrol ke semua pemain");
             println("  status / papan   - menampilkan papan posisi terbaru");
             println("  help             - menampilkan bantuan ini");
             println("  quit             - keluar dari permainan");

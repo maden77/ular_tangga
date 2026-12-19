@@ -66,6 +66,10 @@ public class ClientConnection {
         send(Protocol.ROLL);
     }
 
+    public void sendStart() {
+        send(Protocol.START);
+    }
+
     public void sendChat(String text) {
         send(Protocol.CHAT + "|" + text);
     }

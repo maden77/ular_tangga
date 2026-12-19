@@ -1,16 +1,16 @@
-# Ular Tangga — 4 Pemain dengan Fitur Chat
+# Ular Tangga — 2–4 Pemain dengan Fitur Chat
 
-Permainan **Ular Tangga (Snakes and Ladders)** berbasis jaringan sederhana yang ditulis dengan **Java murni (tanpa library eksternal, JDK 8 ke atas)**. Satu server mengatur papan dan giliran sampai **4 pemain** bergabung; setiap pemain berjalan di konsol klien masing-masing, dan dilengkapi **fitur chat antar-pemain** — pesan yang dikirim satu pemain langsung ditampilkan di keempat klien.
+Permainan **Ular Tangga (Snakes and Ladders)** berbasis jaringan sederhana yang ditulis dengan **Java murni (tanpa library eksternal, JDK 8 ke atas)**. Satu server mengatur papan dan giliran untuk **2–4 pemain**; setiap pemain berjalan di konsol klien masing-masing, dan dilengkapi **fitur chat antar-pemain** — pesan yang dikirim satu pemain langsung ditampilkan di semua klien.
 
 ## Fitur
 
-- **4 pemain** dalam satu room (server menunggu hingga pemain ke-4 sebelum mulai).
+- **2–4 pemain** per room: permainan otomatis mulai saat 4 pemain terhubung, atau dimulai lebih awal dengan perintah `start` begitu minimal 2 pemain sudah siap.
 - Papan 100 kotak lengkap dengan **ular dan tangga** klasik.
 - **Dadu 1–6**, aturan **dadu 6 main lagi**, dan tidak boleh melebihi kotak 100 (posisi menahan di tempat).
 - Giliran berputar otomatis bergantian antar pemain; pemenang adalah yang pertama mencapai kotak **100**.
-- **Chat antar-pemain**: perintah `chat <pesan>` disiarkan server ke keempat klien.
+- **Chat antar-pemain**: perintah `chat <pesan>` disiarkan server ke semua klien.
 - Tampilan **papan ASCII** di konsol beserta posisi tiap pemain (T = kaki tangga, U = kepala ular, angka 1–4 = pemain).
-- Mode **simulasi bot** untuk pengujian otomatis tanpa mengetik manual.
+- Mode **simulasi bot** untuk pengujian otomatis tanpa mengetik manual (bisa 2 atau 3 pemain).
 
 ## Arsitektur
 
@@ -26,6 +26,7 @@ Permainan **Ular Tangga (Snakes and Ladders)** berbasis jaringan sederhana yang 
 - **Server** (`ular.server.SnakeLadderServer`) membuka `ServerSocket` (default port `8888`).
 - Tiap klien (`ular.client.SnakeLadderClient`) terkoneksi lewat TCP socket dan bertukar pesan teks satu baris.
 - Logika papan ada di server; klien hanya menampilkan papan, giliran, dan chat.
+- Maksimal 4 pemain per room; koneksi baru saat room sudah berjalan masuk ke room tunggu baru.
 
 ## Persyaratan
 
@@ -68,15 +69,24 @@ Windows:
 scripts\run-server.bat
 ```
 
-### 2. Jalankan 4 klien (empat terminal lain)
+### 2. Jalankan klien (2–4 terminal)
 
-Jika semua di satu komputer, cukup buka empat terminal terpisah:
+**Empat pemain** (semua di satu komputer, buka empat terminal terpisah):
 
 ```bash
 bash scripts/run-client.sh localhost 8888 Andi
 bash scripts/run-client.sh localhost 8888 Budi
 bash scripts/run-client.sh localhost 8888 Citra
 bash scripts/run-client.sh localhost 8888 Dewi
+```
+
+**Dua atau tiga pemain**: buka dua/tiga terminal, misalnya:
+
+```bash
+bash scripts/run-client.sh localhost 8888 Andi
+bash scripts/run-client.sh localhost 8888 Budi
+# Setelah keduanya terhubung, ketik di salah satu klien:
+> start
 ```
 
 Windows:
@@ -94,14 +104,19 @@ bash scripts/run-client.sh 192.168.1.10 8888 Andi
 
 Pastikan port server terbuka di firewall komputer server.
 
-Permainan otomatis dimulai setelah **4 klien** terhubung. Sambil menunggu pemain ke-4, pemain sudah bisa mengirim chat.
+Aturan mulai:
+
+- **4 pemain** → permainan otomatis dimulai begitu pemain ke-4 terhubung.
+- **2 atau 3 pemain** → salah satu pemain mengetik `start` setelah semua yang mau main sudah terhubung.
+- Sambil menunggu, pemain sudah bisa mengirim chat.
 
 ## Perintah di dalam klien
 
 | Perintah | Keterangan |
 |---|---|
+| `start` | Mulai permainan bila minimal 2 pemain sudah siap (tidak diperlukan di 4 pemain yang otomatis mulai) |
 | `roll` / `dadu` / `r` | Mengocok dadu (hanya saat giliran Anda) |
-| `chat <pesan>` / `c <pesan>` | Mengirim pesan ke keempat pemain |
+| `chat <pesan>` / `c <pesan>` | Mengirim pesan ke semua pemain |
 | `status` / `papan` | Menampilkan papan dan posisi terbaru |
 | `help` | Menampilkan bantuan perintah |
 | `quit` | Keluar dari permainan |
@@ -115,14 +130,15 @@ Contoh chat:
 
 ## Aturan permainan
 
-1. Semua pemain mulai di luar papan (kotak 0).
-2. Hanya pemain yang sedang mendapat giliran boleh memakai `roll`.
-3. Hasil dadu 1–6 menggerakkan token maju sesuai angka.
-4. Mendarat di **kaki tangga (T)** → naik ke ujung tangga.
-5. Mendarat di **kepala ular (U)** → turun ke ekor ular.
-6. Daduan **6 berhak main lagi** (giliran tidak berpindah).
-7. Jika hasil gerakan melebihi kotak 100, token **tidak bergerak**.
-8. Pemain pertama yang tepat mencapai kotak **100** menjadi pemenang.
+1. Permainan menampung **2–4 pemain**: 4 pemain otomatis mulai, 2–3 pemain dimulai dengan perintah `start`.
+2. Semua pemain mulai di luar papan (kotak 0).
+3. Hanya pemain yang sedang mendapat giliran boleh memakai `roll`.
+4. Hasil dadu 1–6 menggerakkan token maju sesuai angka.
+5. Mendarat di **kaki tangga (T)** → naik ke ujung tangga.
+6. Mendarat di **kepala ular (U)** → turun ke ekor ular.
+7. Daduan **6 berhak main lagi** (giliran tidak berpindah).
+8. Jika hasil gerakan melebihi kotak 100, token **tidak bergerak**.
+9. Pemain pertama yang tepat mencapai kotak **100** menjadi pemenang; jika salah satu pemain keluar saat permainan berjalan, pemain lain yang tersisa ditentukan pemenangnya.
 
 Posisi ular & tangga pada papan:
 
@@ -147,7 +163,7 @@ ular_tangga/
 │       └── AsciiBoard.java          # gambar papan ASCII
 ├── src/test/java/ular/test/
 │   ├── BotClient.java       # bot otomatis penguji
-│   └── SimulateGame.java    # server + 4 bot, uji pemenang & chat
+│   └── SimulateGame.java    # server + 2–4 bot, uji pemenang & chat
 ├── scripts/                 # script compile/run (bash & bat)
 └── README.md
 ```
@@ -157,6 +173,7 @@ ular_tangga/
 Klien → server:
 
 - `HELLO|nama`
+- `START` (mulai dini bila minimal 2 pemain siap)
 - `ROLL`
 - `CHAT|teks`
 - `QUIT`
@@ -175,25 +192,28 @@ Server → klien:
 
 ## Simulasi otomatis (pengujian)
 
-Tanpa bermain manual, jalankan server dan 4 bot sekaligus:
+Tanpa bermain manual, jalankan server dan sejumlah bot sekaligus. Argumen kedua = jumlah pemain (2–4, default 4):
 
 ```bash
 bash scripts/compile.sh
-bash scripts/run-simulation.sh        # default port 8899
+bash scripts/run-simulation.sh          # default: port 8899, 4 pemain
+bash scripts/run-simulation.sh 8899 2   # uji khusus 2 pemain (mulai lewat perintah start)
+bash scripts/run-simulation.sh 8899 3   # uji khusus 3 pemain
 ```
 
-Keluaran yang diharapkan:
+Keluaran yang diharapkan (contoh 2 pemain):
 
 ```
-Permainan mencapai pemenang   : true
-Klien menerima chat uji       : 4 / 4
-SIMULASI LULUS: 4 pemain bermain sampai ada pemenang dan chat tersiarkan ke semua klien.
+Jumlah pemain                : 2
+Permainan mencapai pemenang : true
+Klien menerima chat uji     : 2 / 2
+SIMULASI LULUS: 2 pemain bermain sampai ada pemenang dan chat tersiarkan ke semua klien.
 ```
 
-Simulasi ini membuktikan dua hal: alur permainan 4 pemain sampai ada pemenang, dan pesan chat tersampaikan ke keempat klien.
+Simulasi membuktikan dua hal: alur permainan (2–4 pemain) sampai ada pemenang, dan pesan chat tersampaikan ke semua klien yang bermain.
 
 ## Troubleshooting
 
 - **Port sudah dipakai**: ganti port, misalnya `bash scripts/run-server.sh 9000`, dan sesuaikan port di perintah klien.
 - **Klien tidak tersambung dari komputer lain**: cek alamat IP server dan pastikan firewall mengizinkan port tersebut.
-- **Perintah `roll` ditolak server**: berarti bukan giliran Anda; tunggu pesan `>>> GILIRAN ANDA!`.
+- **Perintah `roll` ditolak server**: berarti bukan giliran Anda, atau permainan belum dimulai; ketik `start` bila pemain yang terhubung sudah minimal 2, lalu tunggu pesan `>>> GILIRAN ANDA!`.

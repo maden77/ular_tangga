@@ -14,6 +14,9 @@ public final class Protocol {
     /** Maksimal pemain dalam satu room: 4. */
     public static final int MAX_PLAYERS = 4;
 
+    /** Minimal pemain untuk memulai permainan: 2. */
+    public static final int MIN_PLAYERS = 2;
+
     /** Jumlah kotak papan: 1 sampai 100. */
     public static final int BOARD_SIZE = 100;
 
@@ -30,6 +33,9 @@ public final class Protocol {
 
     /** "QUIT"         : keluar dari permainan. */
     public static final String QUIT = "QUIT";
+
+    /** "START"        : mulai permainan bila minimal MIN_PLAYERS pemain sudah terhubung. */
+    public static final String START = "START";
 
     // ---------- Server -> Klien ----------
 

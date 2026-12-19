@@ -95,6 +95,11 @@ public class ClientHandler implements Runnable {
                             room.handleChat(this, body);
                         }
                         break;
+                    case Protocol.START:
+                        if (room != null) {
+                            room.handleStart(this);
+                        }
+                        break;
                     case Protocol.QUIT:
                         return;
                     default:

@@ -35,9 +35,10 @@ public class SnakeLadderServer {
     public void run() throws IOException {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             System.out.println("====================================================");
-            System.out.println("   SERVER ULAR TANGGA - 4 PEMAIN (mode chat aktif)");
+            System.out.println("   SERVER ULAR TANGGA - 2 s/d 4 PEMAIN (chat aktif)");
             System.out.println("   Port: " + port);
-            System.out.println("   Menunggu 4 pemain terhubung...");
+            System.out.println("   Minimal 2 pemain untuk mulai (perintah start).");
+            System.out.println("   4 pemain terhubung -> permainan otomatis mulai.");
             System.out.println("====================================================");
             while (true) {
                 Socket socket = serverSocket.accept();
@@ -48,9 +49,13 @@ public class SnakeLadderServer {
         }
     }
 
-    /** Dipanggil handler saat menerima HELLO; mengembalikan room aktif (membuat baru bila perlu). */
+    /**
+     * Dipanggil handler saat menerima HELLO; mengembalikan room aktif.
+     * Bila room sebelumnya sudah berjalan/selesai, koneksi baru masuk ke room
+     * tunggu baru sehingga satu server bisa melayani beberapa match bergantian.
+     */
     public synchronized GameRoom join(ClientHandler handler) {
-        if (room == null || room.isFinished()) {
+        if (room == null || room.isFinished() || room.isStarted()) {
             room = new GameRoom(this);
             System.out.println("[SERVER] Room baru dibuat.");
         }

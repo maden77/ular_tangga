@@ -8,9 +8,11 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Logika satu sesi permainan untuk 4 pemain:
+ * Logika satu sesi permainan untuk 2–4 pemain:
  * antrian giliran, dadu 1-6, ular/tangga, aturan dadu 6 main lagi,
  * deteksi pemenang (mencapai kotak 100), dan siaran pesan chat ke semua pemain.
+ * Permainan otomatis mulai saat 4 pemain gabung, atau bisa dimulai lebih awal
+ * dengan perintah "start" ketika minimal 2 pemain sudah terhubung.
  */
 public class GameRoom {
 
@@ -32,6 +34,10 @@ public class GameRoom {
         return finished;
     }
 
+    public synchronized boolean isStarted() {
+        return started;
+    }
+
     // ---------------- Pendaftaran pemain ----------------
 
     public synchronized void addPlayer(ClientHandler handler) {
@@ -46,9 +52,28 @@ public class GameRoom {
         if (players.size() == Protocol.MAX_PLAYERS && !started) {
             startGame();
         } else if (!started) {
-            broadcast(Protocol.SYSTEM + "|Menunggu " + (Protocol.MAX_PLAYERS - players.size())
-                    + " pemain lagi. Sambil menunggu, ketik: chat <pesan>");
+            broadcast(Protocol.SYSTEM + "|Jumlah pemain: " + players.size() + "/"
+                    + Protocol.MAX_PLAYERS + ". Minimal " + Protocol.MIN_PLAYERS
+                    + " untuk mulai. Ketik: start  (atau chat <pesan> sambil menunggu).");
         }
+    }
+
+    /** Perintah klien: mulai permainan lebih awal bila minimal 2 pemain sudah siap. */
+    public synchronized void handleStart(ClientHandler handler) {
+        if (finished) {
+            handler.send(Protocol.SYSTEM + "|Permainan sudah selesai. Ketik quit untuk keluar.");
+            return;
+        }
+        if (started) {
+            handler.send(Protocol.SYSTEM + "|Permainan sudah berjalan.");
+            return;
+        }
+        if (players.size() < Protocol.MIN_PLAYERS) {
+            handler.send(Protocol.SYSTEM + "|Minimal " + Protocol.MIN_PLAYERS
+                    + " pemain untuk mulai. Saat ini baru " + players.size() + " pemain.");
+            return;
+        }
+        startGame();
     }
 
     public synchronized void removePlayer(ClientHandler handler) {
@@ -79,7 +104,7 @@ public class GameRoom {
 
     private void startGame() {
         started = true;
-        broadcast(Protocol.SYSTEM + "|Keempat pemain sudah lengkap. Permainan DIMULAI!");
+        broadcast(Protocol.SYSTEM + "|Permainan DIMULAI dengan " + players.size() + " pemain!");
         broadcast(Protocol.SYSTEM + "|Giliran pertama: " + players.get(0).getName()
                 + ". Ketik: roll untuk mengocok dadu.");
         broadcastState();
@@ -93,8 +118,8 @@ public class GameRoom {
             return;
         }
         if (!started) {
-            handler.send(Protocol.SYSTEM + "|Permainan belum dimulai (menunggu pemain ke-4). "
-                    + "Sambil menunggu, kamu bisa ngobrol: chat <pesan>");
+            handler.send(Protocol.SYSTEM + "|Permainan belum dimulai. Ketik: start bila minimal "
+                    + Protocol.MIN_PLAYERS + " pemain sudah siap; sambil menunggu bisa chat <pesan>.");
             return;
         }
         ClientHandler current = players.get(turn);

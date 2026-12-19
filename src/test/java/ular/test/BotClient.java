@@ -25,13 +25,20 @@ public class BotClient {
 
     private final String name;
     private final CountDownLatch latch;
+    private final boolean sendStartOnJoin;
     private ClientConnection conn;
     private int index = -1;
     private int rolls = 0;
 
     public BotClient(String host, int port, String name, CountDownLatch latch) throws Exception {
+        this(host, port, name, latch, false);
+    }
+
+    public BotClient(String host, int port, String name, CountDownLatch latch,
+                     boolean sendStartOnJoin) throws Exception {
         this.name = name;
         this.latch = latch;
+        this.sendStartOnJoin = sendStartOnJoin;
         this.conn = new ClientConnection(host, port, name, this::onMessage);
     }
 
@@ -48,6 +55,9 @@ public class BotClient {
             case Protocol.WELCOME:
                 index = Integer.parseInt(p[1]);
                 System.out.println("[BOT " + name + "] terdaftar sebagai pemain " + (index + 1));
+                if (sendStartOnJoin) {
+                    conn.sendStart();
+                }
                 break;
             case Protocol.TURN:
                 int i = Integer.parseInt(p[1]);

@@ -5,10 +5,11 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+if [ -n "${JAVA_HOME:-}" ]; then JAVA="$JAVA_HOME/bin/java"; else JAVA="java"; fi
 HOST="${1:-localhost}"
 PORT="${2:-8888}"
 if [ "$#" -ge 3 ]; then
-  java -cp out ular.client.SnakeLadderClient "$HOST" "$PORT" "$3"
+  "$JAVA" -cp out ular.client.SnakeLadderClient "$HOST" "$PORT" "$3"
 else
-  java -cp out ular.client.SnakeLadderClient "$HOST" "$PORT"
+  "$JAVA" -cp out ular.client.SnakeLadderClient "$HOST" "$PORT"
 fi
