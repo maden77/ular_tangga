@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
-# Compile seluruh sumber Java ke folder out/.
-# Bila JAVA_HOME diset, javac diambil dari sana; bila tidak, pakai javac PATH.
+# Compile seluruh sumber Kotlin menjadi satu fat jar (stdlib Kotlin disertakan).
+# Pakai kotlinc dari PATH, atau dari $KOTLINC (mis. $HOME/tools/kotlinc/bin/kotlinc).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-if [ -n "${JAVA_HOME:-}" ]; then
-  JC="$JAVA_HOME/bin/javac"
-else
-  JC="javac"
-fi
+KOTLINC_BIN="${KOTLINC:-kotlinc}"
 mkdir -p out
-find src -name "*.java" > sources.txt
-"$JC" -encoding UTF-8 -d out @sources.txt
+find src/main/kotlin src/test/kotlin -name "*.kt" > sources.txt
+"$KOTLINC_BIN" -include-runtime -d out/ular-tangga.jar @sources.txt
 rm -f sources.txt
-echo "Compile selesai. File kelas ada di folder out/"
+echo "Compile selesai: out/ular-tangga.jar"

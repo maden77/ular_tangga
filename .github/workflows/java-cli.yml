@@ -1,8 +1,5 @@
-# Workflow untuk versi CLI (server + klien console Java):
-# compile dengan javac, lalu jalankan simulasi bot 4 pemain dan 2 pemain.
-# Tidak ada template GitHub Actions yang persis cocok karena proyek CLI ini
-# memakai javac langsung (bukan Ant/Gradle), jadi file ini dibuat manual.
-name: Java CLI CI
+# Versi CLI Kotlin tanpa server: compile kotlinc, lalu uji otomatis 2 & 4 pemain.
+name: Kotlin CLI CI
 
 on:
   push:
@@ -23,11 +20,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Compile semua sumber
+      - name: Setup Kotlin compiler 2.0.21
+        run: |
+          mkdir -p "$HOME/kotlinc"
+          curl -sL https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip -o /tmp/kotlinc.zip
+          unzip -q /tmp/kotlinc.zip -d "$HOME/kotlinc"
+          echo "$HOME/kotlinc/kotlinc/bin" >> "$GITHUB_PATH"
+
+      - name: Compile Kotlin
         run: bash scripts/compile.sh
 
-      - name: Simulasi 4 pemain (pemenang + chat 4/4)
-        run: bash scripts/run-simulation.sh 8899 4
-
-      - name: Simulasi 2 pemain (mulai dengan perintah start, chat 2/2)
-        run: bash scripts/run-simulation.sh 8898 2
+      - name: Uji mesin game 2 & 4 pemain (pemenang + chat lokal)
+        run: bash scripts/run-test.sh

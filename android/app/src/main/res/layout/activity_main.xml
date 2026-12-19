@@ -5,9 +5,9 @@
     android:layout_height="match_parent"
     android:padding="8dp">
 
-    <!-- Panel sambungan -->
+    <!-- Panel pengaturan sebelum main -->
     <LinearLayout
-        android:id="@+id/panelConnect"
+        android:id="@+id/panelSetup"
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -15,55 +15,48 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="ULAR TANGGA - 2 s/d 4 PEMAIN (ada chat)"
+            android:text="ULAR TANGGA - KOTLIN LOKAL"
             android:textStyle="bold"
             android:textSize="16sp"
             android:gravity="center"
             android:paddingBottom="10dp" />
 
-        <EditText
-            android:id="@+id/etName"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nama kamu"
-            android:inputType="textCapWords"
-            android:singleLine="true" />
+            android:text="Jumlah pemain (2-4, satu HP bergantian):"
+            android:paddingBottom="2dp" />
 
-        <EditText
-            android:id="@+id/etHost"
+        <Spinner
+            android:id="@+id/spCount"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="IP host (kosongkan kalau kamu yang jadi server)"
-            android:inputType="text"
-            android:singleLine="true" />
-
-        <EditText
-            android:id="@+id/etPort"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Port (default 8888)"
-            android:inputType="number"
-            android:singleLine="true" />
-
-        <Button
-            android:id="@+id/btnHost"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="1. Buat Server (jadi Host)" />
-
-        <Button
-            android:id="@+id/btnJoin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="2. Gabung ke Server (Pemain)" />
+            android:layout_height="wrap_content" />
 
         <TextView
-            android:id="@+id/tvStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=""
-            android:textSize="12sp"
-            android:paddingTop="6dp" />
+            android:text="Nama pemain:"
+            android:paddingTop="6dp"
+            android:paddingBottom="2dp" />
+
+        <LinearLayout
+            android:id="@+id/namesContainer"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <EditText android:id="@+id/etName1" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pemain 1" android:singleLine="true" />
+            <EditText android:id="@+id/etName2" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pemain 2" android:singleLine="true" />
+            <EditText android:id="@+id/etName3" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pemain 3" android:singleLine="true" />
+            <EditText android:id="@+id/etName4" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pemain 4" android:singleLine="true" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Mulai Main" />
     </LinearLayout>
 
     <!-- Panel permainan -->
@@ -78,7 +71,7 @@
             android:id="@+id/tvTurn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Menyiapkan permainan..."
+            android:text="Permainan..."
             android:textStyle="bold"
             android:gravity="center"
             android:paddingBottom="4dp" />
@@ -92,7 +85,6 @@
             android:padding="2dp" />
 
         <ScrollView
-            android:id="@+id/chatScroll"
             android:layout_width="match_parent"
             android:layout_height="140dp"
             android:paddingTop="6dp">
@@ -116,8 +108,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="Ketik pesan chat..."
-                android:inputType="text"
+                android:hint="Ketik chat untuk semua pemain..."
                 android:singleLine="true" />
 
             <Button
@@ -139,13 +130,6 @@
                 android:layout_weight="1"
                 android:text="ROLL DADU"
                 android:enabled="false" />
-
-            <Button
-                android:id="@+id/btnStart"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Mulai Main" />
 
             <Button
                 android:id="@+id/btnQuit"

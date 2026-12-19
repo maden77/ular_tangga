@@ -1,6 +1,5 @@
-# Workflow setara template "Android CI" (Build an Android project with Gradle).
-# Build APK debug dari folder android/ setiap push ke main, lalu APK dijadikan artifact.
-name: Android CI
+# Build APK debug Kotlin dari folder android/ setiap push ke main, lalu jadikan artifact.
+name: Android CI (Kotlin)
 
 on:
   push:
@@ -24,7 +23,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: platforms;android-36 build-tools;36.1.0
+          packages: platforms;android-34 build-tools;34.0.0
 
       - name: Build debug APK
         working-directory: android

@@ -1,15 +1,16 @@
 plugins {
     id "com.android.application"
+    id "org.jetbrains.kotlin.android"
 }
 
 android {
     namespace "ular.android"
-    compileSdk 36
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.maden77.ulartangga"
         minSdk 24
-        targetSdk 36
+        targetSdk 34
         versionCode 1
         versionName "1.0"
     }
@@ -19,18 +20,23 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    // Memakai ulang kode Java game (common, server, ClientConnection)
-    // dari folder src/main/java milik repositori ini.
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    // Mesin game Kotlin (common + engine) dipakai bersama dari src/main/kotlin.
     sourceSets {
         main {
             java {
-                srcDirs += ["../../src/main/java"]
-                exclude "ular/client/SnakeLadderClient.java"
-                exclude "ular/client/AsciiBoard.java"
+                srcDirs += ["../../src/main/kotlin"]
+            }
+            kotlin {
+                srcDirs += ["../../src/main/kotlin"]
             }
         }
     }
 }
 
 dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.0.21"
 }
